@@ -172,10 +172,7 @@ in it, it does.
 ## I5 — Review (when Step 1's security override applies)
 
 Spawn a reviewer subagent with the plan and the diff; ask for **findings only,
-not the diff**. Act on findings before committing, or report them. The review
-is the `code-review` skill (two axes, Standards and Spec, the plan as the spec);
-run under `implement`, this step is mandatory whether or not the override
-applies.
+not the diff**. Act on findings before committing, or report them.
 
 ## I6 — Finish
 

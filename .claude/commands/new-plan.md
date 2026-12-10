@@ -52,11 +52,11 @@ Use this starting structure:
 
 ## Step 1 — Grill, then develop the plan with the user
 
-Unless the user says the idea is already decided, start with a grilling session: invoke the `grill-with-docs` skill in a code project, `grill-me` otherwise (both in `.claude/skills/`). If neither is listed, grill by hand: one question at a time, walk each branch of the design until it is decided, and read the code instead of asking when it can answer. Write each decision into the plan file as it is made.
+Unless the user says the idea is already decided, start with a grilling session: invoke the `grill-me` skill (in `.claude/skills/`). If it is not listed, grill by hand: one question at a time, walk each branch of the design until it is decided, and read the code instead of asking when it can answer. Write each decision into the plan file as it is made.
 
 Then present the file to the user. Iterate collaboratively — fill in open questions, refine the approach. Update the plan file in place as the conversation develops.
 
-Do NOT implement anything. Do NOT modify any code or non-plan files. The plan file is the only output of this command, apart from the glossary and decision records `grill-with-docs` writes.
+Do NOT implement anything. Do NOT modify any code or non-plan files. The plan file is the only output of this command.
 
 ---
 

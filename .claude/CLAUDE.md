@@ -70,32 +70,23 @@ is the requirement; silently routing around it is what this rule exists to stop.
 
 ---
 
-## The working loop: grill, plan, test first, review
+## The working loop: grill, plan, test first
 
-The owner's workflow (2026-12-06), from Matt Pocock's skills and Jake Van
-Clief's folder system. Matt's skills are in `.claude/skills/` (copied from his
-MIT repo; `skills/MATT-POCOCK-SKILLS.md` in the kit lists them).
+The owner's workflow (2026-12-06, trimmed 2026-12-11): this kit's commands, plus
+one skill from Matt Pocock's MIT repo, `grill-me` (in `.claude/skills/` with
+`grilling`, the interview it runs; `skills/MATT-POCOCK-SKILLS.md` in the kit).
 
 - **Grill before planning.** A non-trivial feature or change starts with a
-  grilling session: `grill-with-docs` in a code project, `grill-me` otherwise.
-  One question at a time until every branch of the decision is settled; read
-  the code instead of asking when it can answer. `/new-plan` does this first.
-- **The plan file is the spec.** `to-spec` and `to-tickets` write into
-  `plans/` (see Agent skills below), so `/new-plan`, `/roadmap` and `/execute`
-  keep working as they do.
-- **Tests first.** Where the project has a test suite, build red-green-refactor:
-  one failing test, the code that passes it, then refactor (the `tdd` skill).
-  `/execute`'s verifier and mutation rules still apply on top.
-- **Review the architecture weekly.** About once a week, or after a burst of
-  roadmap rows, run `improve-codebase-architecture` and file the candidate the
-  owner picks with `/new-plan`.
+  `grill-me` session: one round of questions at a time until every branch of
+  the decision is settled; read the code instead of asking when it can answer.
+  `/new-plan` does this first.
+- **The plan file is the spec.** `/new-plan` writes it in `plans/`; `/roadmap`
+  orders it and `/execute` builds it.
+- **Tests first.** Where the project has a test suite, write the failing test,
+  then the code that passes it, then refactor. `/execute`'s verifier and
+  mutation rules still apply on top.
 - **Load only what the task needs.** The project `CLAUDE.md` is the map: open
   the folder doc the task needs, never the whole tree.
-- **Fused skills** (2026-12-10). Where one of Matt's skills did the same job as
-  a kit command, the kit keeps one fused skill under Matt's name: `implement`
-  (= `/execute` + `tdd` + `code-review`), `code-review` (`/execute`'s reviewer),
-  `retro` (= `/debrief`), `handoff` (= `/next-prompt`), `triage`, `wayfinder`,
-  `pr`, `ask-matt`, `wait-what`. Not sure which command or skill fits? `ask-matt`.
 
 ## Folders, not agents
 
@@ -114,28 +105,6 @@ never through custom agents.
 - `/execute`'s short-lived checker and worker subagents stay: they are handed
   a plan and the same folder docs, and end with the task.
 
-## Agent skills
-
-Configuration for Matt Pocock's skills; `setup-matt-pocock-skills` need not run.
-
-### Issue tracker
-
-Local markdown in `plans/`, no GitHub Issues. Publishing a spec writes a plan
-file, `plans/YYYYMMDD_HHMM <feature>.md`, or into the plan file the user names.
-Publishing tickets adds them to that plan file under `## Stages`, numbered in
-dependency order, each with what it delivers and a `Blocked by:` line;
-`/execute` builds the stages in order. A triage role is a `Status:` line at
-the top of the plan file. Fetching a ticket reads the plan and stage the user
-names, or the next `## Queue` row in `ROADMAP.md`. A `wayfinder` map lives in
-`plans/maps/<effort>/` (`map.md` plus one file per ticket); rejected requests
-in `.out-of-scope/<concept>.md`.
-
-### Domain docs
-
-Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root, written by
-`domain-modeling` only when a term or decision is settled. If absent, proceed
-silently.
-
 ## Models and tokens
 
 - **Which model** (the owner's rule): builds on Opus, Sonnet only for tiny
@@ -144,7 +113,7 @@ silently.
   subagent you start: one without a `model` inherits the session's.
 - Ask a subagent for a short summary back, never its full output.
 - When the user moves to an unrelated task in a long session, suggest `/clear`
-  (after `/handoff` if the old thread still matters).
+  (after `/next-prompt` if the old thread still matters).
 
 ---
 

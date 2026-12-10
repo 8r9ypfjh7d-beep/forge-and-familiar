@@ -313,10 +313,8 @@ system already refuses, and to read its fixtures against that list first.**
 
 ## O5 — Review the diff with a separate subagent
 
-Mandatory when Step 1's security override applies, and for every unit when the
-run came through `implement`; optional otherwise. The review is the
-`code-review` skill (two axes, Standards and Spec, the plan as the spec).
-Findings only, not the diff. Act on findings before committing, or report them.
+Mandatory when Step 1's security override applies; optional otherwise. Findings
+only, not the diff. Act on findings before committing, or report them.
 
 A reviewer's findings are the point of the exercise — do not soften them into a
 summary. Report severity and the concrete failure, and fix the real ones.
