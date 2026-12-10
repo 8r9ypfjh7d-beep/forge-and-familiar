@@ -91,6 +91,11 @@ MIT repo; `skills/MATT-POCOCK-SKILLS.md` in the kit lists them).
   owner picks with `/new-plan`.
 - **Load only what the task needs.** The project `CLAUDE.md` is the map: open
   the folder doc the task needs, never the whole tree.
+- **Fused skills** (2026-12-10). Where one of Matt's skills did the same job as
+  a kit command, the kit keeps one fused skill under Matt's name: `implement`
+  (= `/execute` + `tdd` + `code-review`), `code-review` (`/execute`'s reviewer),
+  `retro` (= `/debrief`), `handoff` (= `/next-prompt`), `triage`, `wayfinder`,
+  `pr`, `ask-matt`, `wait-what`. Not sure which command or skill fits? `ask-matt`.
 
 ## Folders, not agents
 
@@ -121,7 +126,9 @@ Publishing tickets adds them to that plan file under `## Stages`, numbered in
 dependency order, each with what it delivers and a `Blocked by:` line;
 `/execute` builds the stages in order. A triage role is a `Status:` line at
 the top of the plan file. Fetching a ticket reads the plan and stage the user
-names, or the next `## Queue` row in `ROADMAP.md`.
+names, or the next `## Queue` row in `ROADMAP.md`. A `wayfinder` map lives in
+`plans/maps/<effort>/` (`map.md` plus one file per ticket); rejected requests
+in `.out-of-scope/<concept>.md`.
 
 ### Domain docs
 
