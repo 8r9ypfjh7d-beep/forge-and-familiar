@@ -73,16 +73,16 @@ is the requirement; silently routing around it is what this rule exists to stop.
 ## The working loop: grill, plan, test first, review
 
 The owner's workflow (2026-12-06), from Matt Pocock's skills and Jake Van
-Clief's folder system. Matt's skills come from the `mattpocock-skills` plugin,
-which the kit's `settings.json` enables.
+Clief's folder system. Matt's skills are in `.claude/skills/` (copied from his
+MIT repo; `skills/MATT-POCOCK-SKILLS.md` in the kit lists them).
 
 - **Grill before planning.** A non-trivial feature or change starts with a
   grilling session: `grill-with-docs` in a code project, `grill-me` otherwise.
   One question at a time until every branch of the decision is settled; read
   the code instead of asking when it can answer. `/new-plan` does this first.
-- **The plan file is the spec.** When a Matt Pocock skill asks for an issue
-  tracker or where to save docs, answer local files under `plans/`, so
-  `/new-plan`, `/roadmap` and `/execute` keep working as they do.
+- **The plan file is the spec.** `to-spec` and `to-tickets` write into
+  `plans/` (see Agent skills below), so `/new-plan`, `/roadmap` and `/execute`
+  keep working as they do.
 - **Tests first.** Where the project has a test suite, build red-green-refactor:
   one failing test, the code that passes it, then refactor (the `tdd` skill).
   `/execute`'s verifier and mutation rules still apply on top.
@@ -92,12 +92,49 @@ which the kit's `settings.json` enables.
 - **Load only what the task needs.** The project `CLAUDE.md` is the map: open
   the folder doc the task needs, never the whole tree.
 
+## Folders, not agents
+
+Every project is handled through its folders (Jake Van Clief's folder system),
+never through custom agents.
+
+- **No custom agents.** No files in `.claude/agents/`, and no agent built for a
+  kind of work. One Claude session works the project by reading its folders.
+- **Three layers.** The project `CLAUDE.md` is the map: the folders, what each
+  is for and which doc to open. Each folder's doc (`<folder>/<folder>.md` or
+  the one the map names) is that room's context: what it holds, what to read
+  and skip, its steps. Then the files themselves. Read the map, open the one
+  folder doc the task needs, load only the files it points to.
+- **New kind of work = a folder with a doc**, a Known Task or a skill, never a
+  new agent. A code folder without a doc gets one in the same change.
+- `/execute`'s short-lived checker and worker subagents stay: they are handed
+  a plan and the same folder docs, and end with the task.
+
+## Agent skills
+
+Configuration for Matt Pocock's skills; `setup-matt-pocock-skills` need not run.
+
+### Issue tracker
+
+Local markdown in `plans/`, no GitHub Issues. Publishing a spec writes a plan
+file, `plans/YYYYMMDD_HHMM <feature>.md`, or into the plan file the user names.
+Publishing tickets adds them to that plan file under `## Stages`, numbered in
+dependency order, each with what it delivers and a `Blocked by:` line;
+`/execute` builds the stages in order. A triage role is a `Status:` line at
+the top of the plan file. Fetching a ticket reads the plan and stage the user
+names, or the next `## Queue` row in `ROADMAP.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root, written by
+`domain-modeling` only when a term or decision is settled. If absent, proceed
+silently.
+
 ## Models and tokens
 
-- **Which model** (the owner's rule; it wins where the `efficient-claude` skill
-  differs): builds on Opus, Sonnet only for tiny fixes, plans and reviews on
-  Fable, Haiku only for search and log reading. Security and money never go
-  below Opus. Read `efficient-claude` before spawning a subagent.
+- **Which model** (the owner's rule): builds on Opus, Sonnet only for tiny
+  fixes, plans and reviews on Fable, Haiku only for search and log reading.
+  Security and money never go below Opus. Pass `model` and `effort` on every
+  subagent you start: one without a `model` inherits the session's.
 - Ask a subagent for a short summary back, never its full output.
 - When the user moves to an unrelated task in a long session, suggest `/clear`
   (after `/handoff` if the old thread still matters).
